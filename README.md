@@ -98,7 +98,7 @@ simulator always shows the current list. The Windows app gets new versions when 
 
 ### Runs in the emulator
 
-These firmwares can't be rebuilt for the simulator yet, so the list offers the author's own release `.bin`, unchanged,
+These firmwares, or their newest versions, can't be rebuilt for the simulator yet, so the list offers the author's own release `.bin`, unchanged,
 in [eink-qemu](https://github.com/serialx/eink-qemu) (a real ESP32 emulator by serialx, GPL-2.0, a separate project).
 On the website, the button opens eink-qemu's page in a new tab (Chrome) with the firmware already loaded. In the Windows app, it
 downloads the file from its author, checks it, and opens it in eink-qemu's own window. Each one was booted and tested with
@@ -106,25 +106,29 @@ downloads the file from its author, checks it, and opens it in eink-qemu's own w
 
 | Firmware | Version | Readers | Note |
 | --- | --- | --- | --- |
-| [inkMOD](https://github.com/alpzoloto-sudo/inkmod) | v1.1.10 | X4 Classic, X3 |  |
-| [Witchhunt Reader](https://github.com/jpirnay/witchhunt-reader) | 2.40 | X4 Pro, X3 |  |
-| [Xerif (xpoint)](https://github.com/Belphemur/Xerif-eReader) | v2.13.0 | X4 Pro, X4 Classic, X3 |  |
+| [VARAGH](https://github.com/PewPewzxc/VARAGH) | 1.4.0 | X4 Pro, X4 Classic, X3 | Older versions run in the simulator |
+| [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader) | 2.1.0rc | X4 Pro, X4 Classic, X3 | Older versions run in the simulator |
+| [CrossInk](https://github.com/uxjulia/crossink) | v2.0.0 | X4 Classic, X3 | Older versions run in the simulator |
+| [YACP](https://github.com/Sichroteph/YACP) | v2.1.0-yacp.10405 | X4 Pro, X4 Classic, X3 | Older versions run in the simulator |
+| [inkMOD](https://github.com/alpzoloto-sudo/inkmod) | v1.1.11 | X4 Classic, X3 |  |
+| [Witchhunt Reader](https://github.com/jpirnay/witchhunt-reader) | 2.57 | X4 Pro, X3 |  |
+| [Xerif (xpoint)](https://github.com/Belphemur/Xerif-eReader) | v2.19.0 | X4 Pro, X4 Classic, X3 |  |
 | [InkPointX](https://github.com/yokki-vans/InkPointX) | v2.3.6 | X4 Classic, X3 |  |
 | [inx](https://github.com/obijuankenobiii/inx) | 1.0.19 | X4 Classic, X3 |  |
 | [cpr-vcodex](https://github.com/franssjz/cpr-vcodex) | 1.6.5.7-cpr-vcodex | X4 Classic, X3 |  |
-| [vcodex on steroids](https://github.com/marcoand75/cpr-vcodex-steroids) | 1.6.0.38-dev1-cpr-vcodex-steroids | X4 Classic, X3 |  |
-| [CrossInk Bookorbit](https://github.com/agosez/CrossInk-Bookorbit) | v1.6.1+bookorbit.3 | X4 Pro, X4 Classic, X3 |  |
-| [Ink-boy](https://github.com/hellominecraft913-dev/Ink-boy) | 1.2.0 | X4 Pro |  |
+| [vcodex on steroids](https://github.com/marcoand75/cpr-vcodex-steroids) | 1.6.0.38-dev2-cpr-vcodex-steroids | X4 Classic, X3 |  |
+| [CrossInk Bookorbit](https://github.com/agosez/CrossInk-Bookorbit) | v2.0.0+bookorbit.2 | X4 Classic, X3 | X4 Pro: v1.6.1+bookorbit.9 |
+| [Ink-boy](https://github.com/hellominecraft913-dev/Ink-boy) | 1.2.3 | X4 Pro |  |
 | [Foulad eInk](https://github.com/sfoulad/foulad-eink) | v1.8.57 | X4 Classic, X3 |  |
-| [Folio Nooir](https://github.com/toshio2011/folio-nooir) | 1.6.6 | X3 |  |
-| [KatiePoint](https://github.com/InsiderPhD/crosspoint-reader) | 1.12.0 | X4 Classic, X3 |  |
+| [Folio Nooir](https://github.com/toshio2011/folio-nooir) | 1.6.7 | X3 |  |
+| [KatiePoint](https://github.com/InsiderPhD/crosspoint-reader) | 2.0.1 | X4 Classic, X3 |  |
 | [CrumBLE](https://github.com/imshentastic/CrumBLE) | crumble-v4.7.3 | X4 Classic, X3 |  |
 | Xteink official | V6.5.5, V7.6.8 | X4 Pro, X4 Classic, X3 |  |
-| [aalu](https://github.com/dawsonfi/aalu) | v3.3.0 | X4 Classic | Windows app only (no licence, so the website does not host a copy) |
+| [aalu](https://github.com/dawsonfi/aalu) | v4.6.0 | X4 Pro, X4 Classic, X3 | Windows app only (no licence, so the website does not host a copy) |
 | [CrossPDF](https://github.com/davemessew/CrossPDF) | crosspdf-v1.5.0.19 | X4 Classic, X3 |  |
 
 **Not working yet:** [CrossLink](https://github.com/DaisonChun/crosslink) (its full-flash images turn themselves off at
-boot in the emulator; the Windows app still runs its X4 Classic simulator build). inkMOD and KatiePoint for X4 Pro, and
+boot in the emulator; the Windows app still runs its X4 Classic simulator build). inkMOD, KatiePoint, CrossInk 2.0.0 and Bookorbit 2.0.0 for X4 Pro, and
 some X4 Classic files, crash or turn off in the emulator, so they are left out.
 
 **Xteink's official firmware** runs in the emulator too. The X3 and X4 Classic files come straight from

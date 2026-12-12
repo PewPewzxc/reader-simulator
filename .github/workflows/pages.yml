@@ -237,7 +237,9 @@ jobs:
         run: |
           # shellcheck disable=SC2086  # STATUSES is a word list on purpose
           python -I sim-windows/tools/feed.py merge new.json plan/previous.json plan/refs.tsv builds.json $STATUSES
-          python -I web/ci_site.py fit builds.json 950
+          # GitHub Pages allows 1 GB, and the emulator files are copied into the site too
+          emu=$(jq '[.builds[] | select(.copy) | .size] | add / 1e6 | ceil' web/site/emulator.json)
+          python -I web/ci_site.py fit builds.json $((1000 - emu))
       - name: Assemble the site; download and check every build's files
         run: |
           set -euo pipefail
@@ -261,8 +263,14 @@ jobs:
           jq -r '.builds[] | select(.copy and (.url | startswith("https://github.com/"))) | [.id, .url, .sha256] | @tsv' web/site/emulator.json |
           while IFS=$'\t' read -r id url sum; do
             case "$id" in *[!a-z0-9.-]*|.*) echo "bad emulator entry: $id"; exit 1;; esac
-            curl -fsSL --retry 3 --retry-all-errors -o "_site/emu/$id.bin" "$url"
-            echo "$sum  _site/emu/$id.bin" | sha256sum --check --strict --quiet -
+            # authors replace or delete release files: leave that one firmware out, never block the whole site
+            if ! curl -fsSL --retry 3 --retry-all-errors -o "_site/emu/$id.bin" "$url" ||
+               ! echo "$sum  _site/emu/$id.bin" | sha256sum --check --strict --quiet -; then
+              echo "::warning::$id left out: its file changed or is gone. Update emulator/candidates.json and run emulator/check.py"
+              rm -f "_site/emu/$id.bin"
+              jq --arg id "$id" 'del(.builds[] | select(.id == $id))' _site/emulator.json > emulator.tmp
+              mv emulator.tmp _site/emulator.json
+            fi
           done
           python -I web/ci_site.py capmem _site/builds  # older builds: 512 MB shared memory, so tablets start them
           du -sh _site

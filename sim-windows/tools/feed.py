@@ -4,9 +4,10 @@
       followed branch (a catalogue entry's "refs"), which can have moved on
   python -I tools/feed.py merge <new index.json> <previous index.json> <refs.tsv> <out index.json> [status ...]
       new builds plus the previous ones still wanted: a version stays while refs.tsv lists it. A firmware
-      missing from refs.tsv entirely (its GitHub lookup failed, or this run built other statuses) keeps its
-      builds while its catalogue status is ready, untested or one of the statuses given. Sorted by firmware (in
-      firmwares.json's order), newest version first, then model.
+      missing from refs.tsv entirely (its GitHub lookup failed, or this run built other statuses), or with no
+      build of any version listed there (the new ones don't build), keeps its builds while its catalogue status
+      is ready, untested or one of the statuses given. Sorted by firmware (in firmwares.json's order), newest
+      version first, then model.
 A missing or empty previous file counts as an empty list."""
 import datetime
 import json
@@ -58,6 +59,8 @@ def merge(new_path, previous_path, refs_path, out_path, statuses):
     still_offered = {f["repo"] for f in catalogue if f["repo"] and f["status"] in {"ready", "untested", *statuses}}
     new, previous = load(new_path), load(previous_path)
     ids = {b["id"] for b in new}
+    # none of a firmware's wanted versions could be built: its older builds stay, or it would vanish from the list
+    looked_up &= {b["repo"] for b in new} | {b["repo"] for b in previous if (b["repo"], b["ref"]) in rank}
     kept = [b for b in previous if b["id"] not in ids and (
         (b["repo"], b["ref"]) in rank or (b["repo"] not in looked_up and b["repo"] in still_offered))]
     builds = new + kept

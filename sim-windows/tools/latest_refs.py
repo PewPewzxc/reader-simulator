@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_VERSIONS = 3
 # tag names come from other people's repos and end up in commands and file names
 SAFE_REF = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+/-]{0,99}")
+NOT_FIRMWARE = re.compile(r"lang-|card-files-|sd-fonts")  # releases that only hold files for the SD card
 
 
 def github(url):
@@ -27,7 +28,7 @@ def github(url):
 def newest(repo, n):
     tags = []
     for r in github(f"https://api.github.com/repos/{repo}/releases?per_page={min(100, n + 5)}"):
-        if r.get("draft"):
+        if r.get("draft") or NOT_FIRMWARE.match(r["tag_name"]):
             continue
         if SAFE_REF.fullmatch(r["tag_name"]):
             tags.append(r["tag_name"])
