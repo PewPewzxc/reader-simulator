@@ -650,7 +650,8 @@ const emuBuilds = () => fetch('emulator.json').then(r => r.json()).then(j => j.b
   .catch(() => []);  // the simulator list still works without the emulator one
 
 Promise.all([fetch('builds.json').then(r => r.json()), emuBuilds()]).then(([j, emu]) => {
-  builds = j.builds.concat(emu);
+  // a version that also runs in the simulator is listed once, as the simulator build
+  builds = j.builds.concat(emu.filter(e => !j.builds.some(b => b.repo === e.repo && b.ref === e.ref && b.model === e.model)));
   for (const b of builds) b.version = versionLabel(b);
   const b = builds.find(x => x.id === params.get('b'));
   if (b) sel = { model: b.model, repo: b.repo, ref: b.ref };

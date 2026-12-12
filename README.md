@@ -106,7 +106,7 @@ downloads the file from its author, checks it, and opens it in eink-qemu's own w
 
 | Firmware | Version | Readers | Note |
 | --- | --- | --- | --- |
-| [VARAGH](https://github.com/PewPewzxc/VARAGH) | 1.4.0 | X4 Pro, X4 Classic, X3 | Older versions run in the simulator |
+| [VARAGH](https://github.com/PewPewzxc/VARAGH) | 1.4.0 | X4 Pro, X4 Classic, X3 | Windows app; the website runs it in the simulator |
 | [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader) | 2.1.0rc | X4 Pro, X4 Classic, X3 | Older versions run in the simulator |
 | [CrossInk](https://github.com/uxjulia/crossink) | v2.0.0 | X4 Classic, X3 | Older versions run in the simulator |
 | [YACP](https://github.com/Sichroteph/YACP) | v2.1.0-yacp.10405 | X4 Pro, X4 Classic, X3 | Older versions run in the simulator |
