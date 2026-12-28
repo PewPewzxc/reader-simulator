@@ -158,7 +158,8 @@ jobs:
           if [ -z "$ids" ]; then echo "Nothing built."; exit 0; fi
           python -I ci_site.py preview "$RUNNER_TEMP/out" "$RUNNER_TEMP/preview"
           python -I serve_plain.py "$RUNNER_TEMP/preview" 8766 > logs/server.log 2>&1 &
-          google-chrome --headless=new --no-sandbox --remote-debugging-port=9333 --no-first-run --no-default-browser-check \
+          # swiftshader: the runner has no graphics card, and Chrome no longer draws WebGL in software unasked
+          google-chrome --headless=new --enable-unsafe-swiftshader --no-sandbox --remote-debugging-port=9333 --no-first-run --no-default-browser-check \
             --user-data-dir="$RUNNER_TEMP/chrome" about:blank > logs/chrome.log 2>&1 &
           for _ in $(seq 30); do curl -sf http://127.0.0.1:9333/json/version > /dev/null && break; sleep 1; done
           # shellcheck disable=SC2086  # ids is a word list on purpose
