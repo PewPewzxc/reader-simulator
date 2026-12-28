@@ -112,7 +112,8 @@ def jobs(b, obj_dir):
     seen = set()
     for i, e in enumerate(db):
         src = e["file"].replace(b["orig"], work)
-        if src.endswith(".S") or src in seen:  # ESP32 SIMD assembly: not used off the chip
+        # ESP32 SIMD assembly and VARAGH's stack size for the chip's own tasks: not used off the chip
+        if src.endswith((".S", "/ipc_stack.c", "\\ipc_stack.c")) or src in seen:
             continue
         seen.add(src)
         cmd = e["command"].replace(b["orig"], work)

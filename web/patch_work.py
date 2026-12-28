@@ -74,3 +74,9 @@ if os.path.isfile(LC) and "void reexec()" not in open(LC, encoding="utf-8").read
           "  }\n"
           "#endif\n"
           "  execvp(gArgv[0], gArgv);\n")
+# VARAGH 1.6.0's own simulator-only light class (include/, #ifdef SIMULATOR) lacks the fade its screens call.
+# Added in this build copy only; the firmware's download stays as it is.
+LIGHT = os.path.join(L, "..", "..", "..", "include", "CrossInkHalFrontlight.h")
+if os.path.isfile(LIGHT) and "fadeOn" not in open(LIGHT, encoding="utf-8").read():
+    patch(LIGHT, "  void setOn(const bool on) { lit = on; }\n",
+          "  void setOn(const bool on) { lit = on; }\n  void fadeOn(const bool on) { setOn(on); }\n")

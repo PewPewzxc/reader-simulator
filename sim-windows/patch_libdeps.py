@@ -329,6 +329,22 @@ if not (re.search(r"verifyPowerButtonWakeup\s*\(\s*(const\s+)?uint16_t", _gpio_c
 # SD card file dates from the reader's clock offset: the simulator uses the PC's clock as it is.
 add_to_class(SRC + "HalStorage.h", "class HalStorage {", r"installDateTimeCallback\s*\(",
              "  void installDateTimeCallback(const uint8_t *utcOffsetQuarterHoursBiased) { (void)utcOffsetQuarterHoursBiased; }\n")
+# VARAGH 1.6.0: safe file replacement, batched writes and a few questions about the hardware.
+add_member(SRC + "HalStorage.h", "  bool rename(const char *oldPath, const char *newPath);\n", r"\breplaceFile\s*\(",
+           "  // reader simulator: rename() on the PC replaces the old file in one step, no .bak needed\n"
+           "  bool replaceFile(const char *tempPath, const char *path) { return rename(tempPath, path); }\n")
+add_member(SRC + "HalStorage.h", "  size_t write(uint8_t b) override;\n", r"\bbeginWriteBatch\s*\(",
+           "  // reader simulator: batching only saves card time on the reader; every write goes straight to the file\n"
+           "  void beginWriteBatch(uint8_t *, size_t) {}\n  bool endWriteBatch() { return isOpen(); }\n")
+add_member(SRC + "HalDisplay.h", "  bool isInverted() const;\n", r"\blastPaintWasPlain\s*\(",
+           "  bool lastPaintWasPlain() const { return false; }  // reader simulator: no ghosting to avoid\n")
+add_member(SRC + "SecureHttpClient.h", "  int getSize() { return http_.getSize(); }\n", r"\boutOfMemory\s*\(",
+           "  bool outOfMemory() const { return false; }\n")
+add_member(SRC + "WebSocketsServer.h", "  void close();\n", r"\bdisconnect\s*\(",
+           "  void disconnect(uint8_t) {}  // reader simulator: a stalled upload is dropped by the firmware itself\n")
+add_member(SRC + "BoardConfig.h", "  const char *name;\n  float uiScale = 1.0f;\n", r"\bdisplayController\b",
+           "  int displayController = 0;  // reader simulator: only written to the firmware's log\n"
+           "  uint8_t displayControllerVariant = 0;\n")
 # FreeRTOS: deleting a semaphore (a no-op: this library's static semaphores must not be freed).
 if os.path.isfile(SRC + "freertos/semphr.h") and not re.search(r"#\s*define\s+vSemaphoreDelete\b|\bvoid\s+vSemaphoreDelete\s*\(",
                                                              open(SRC + "freertos/semphr.h", encoding="utf-8").read()):
